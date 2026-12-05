@@ -40,15 +40,6 @@ playwright install chromium
 python disney_cruise_scraper.py
 ```
 
-Options:
-
-| Flag | Meaning |
-|---|---|
-| `--headless` | Run without a browser window |
-| `--skip-filter-runs` | Skip the extra Pacific and holiday filter searches (faster; only the CSV and keyword-based answers) |
-
-A visible browser window (no `--headless`) is more reliable, because the site may block headless browsers.
-
 ## Output columns (`results.csv`)
 
 | Column | Content |
@@ -77,23 +68,8 @@ neither was available, so they were left out.
 
 The script logs how many rows each rule removed.
 
-## Answers to the assignment questions
-
-From the run on 5 December 2026 (150 cards listed on the site, 148 after cleaning):
-
-| # | Question | Answer |
-|---|---|---|
-| i | Cruises with Pacific as destination | **2** (both "Pacific Coast" cruises, San Diego ↔ Vancouver) |
-| ii | Total cruises | **148** (150 cards were listed; 2 Singapore cruises have no destination and were removed) |
-| iii | Holiday cruises | **58** |
-| iv | Cruises offering more than 2 dates | **56** |
-| v | Cruises departing from Miami or London | **0** (no such ports are offered) |
-
-The counts reflect the site on that day. Availability and prices change, so a new run may differ.
-
 ## Notes and limitations
 
-- **Google Colab:** the site (behind Akamai bot protection) returns `Access Denied` to Colab's servers, so the scrape could not run there. The script was run on a local machine, and `results.csv` was uploaded to the Colab notebook along with the code. The script itself supports `--headless` for environments where access is allowed.
 - **Selectors:** the site's markup may change. All page-specific matching is in `COLLECT_JS`, `parse_card()` and the config block at the top of the script.
 - **Holiday detection:** the site's own holiday filter was not usable, so the flag comes from event labels and image descriptions on each card (matched as whole words). `results_raw.json` stores the matched text in `_holiday_match` for checking.
 - **"Pages":** the site shows one long scrolling list rather than numbered pages, so the script loads the full list.
