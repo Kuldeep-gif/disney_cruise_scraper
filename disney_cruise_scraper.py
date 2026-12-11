@@ -9,7 +9,7 @@ Flow
      then read every card
   5. Clean: trim, require non-empty fields (incl. location), de-duplicate
   6. Save ALL cruises to results.csv, then print the answers to the task questions
-
+requirements:- 
 Local:   pip install -r requirements.txt && playwright install chromium
          python disney_cruise_scraper.py
 Colab:   !pip -q install playwright pandas
